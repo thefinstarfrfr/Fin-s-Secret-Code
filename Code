@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lemon Code 🍋</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: "Comic Sans MS", sans-serif;
+      background: linear-gradient(#fffbe6, #ffe066);
+      margin-top: 100px;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      display: inline-block;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #e6b800;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #ffd633;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      background-color: #ffd633;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #ffcc00;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: red;
+    }
+
+    #loading {
+      display: none;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #e6b800;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>🍋 Enter the Secret Code 🍋</h1>
+
+    <input type="password" id="codeInput" placeholder="Enter code">
+    <br><br>
+    <button onclick="checkCode()">Submit</button>
+
+    <p id="loading">🔄 Checking code...</p>
+    <p id="message"></p>
+  </div>
+
+  <!-- Sound effects -->
+  <audio id="successSound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+  <audio id="errorSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+  <script>
+    function checkCode() {
+      var code = document.getElementById("codeInput").value;
+      var loading = document.getElementById("loading");
+      var message = document.getElementById("message");
+
+      message.innerText = "";
+      loading.style.display = "block";
+
+      setTimeout(function() {
+        loading.style.display = "none";
+
+        if (code === "Dumb_Dog_with_Ball") {
+          document.getElementById("successSound").play();
+          window.location.href = "https://i.pinimg.com/736x/80/d5/66/80d566c985ec9d65d9a90f6683aa3dc8.jpg";
+        } else {
+          document.getElementById("errorSound").play();
+          message.innerText = "Nope! try again! Did you make a typo or maybe you have the wrong code?";
+        }
+
+      }, 1500); // fake delay (1.5 seconds)
+    }
+
+    document.getElementById("codeInput")
+      .addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+          checkCode();
+        }
+    });
+  </script>
+
+</body>
+</html>
